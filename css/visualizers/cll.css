@@ -1,0 +1,88 @@
+.list-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.node {
+  position: absolute;
+  background: rgba(102, 252, 241, 0.1);
+  color: var(--accent-cyan);
+  border: 2px solid var(--accent-cyan);
+  font-family: var(--font-code);
+  font-weight: 700;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  box-shadow: 0 0 20px rgba(102, 252, 241, 0.3), inset 0 0 10px rgba(102, 252, 241, 0.2);
+  font-size: 1.25rem;
+  cursor: default;
+  transform: translate(-50%, -50%);
+  transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow var(--transition-fast);
+  z-index: 10;
+  animation: popInNode 0.4s ease forwards;
+}
+
+.node:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 30px rgba(102, 252, 241, 0.6), inset 0 0 15px rgba(102, 252, 241, 0.4);
+}
+
+.node.head-node {
+  background: rgba(255, 75, 75, 0.1);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  box-shadow: 0 0 20px rgba(255, 75, 75, 0.4), inset 0 0 10px rgba(255, 75, 75, 0.3);
+}
+
+.node.head-node:hover {
+  box-shadow: 0 0 30px rgba(255, 75, 75, 0.7), inset 0 0 15px rgba(255, 75, 75, 0.5);
+}
+
+.edge {
+  position: absolute;
+  background-color: var(--accent-purple);
+  height: 3px;
+  border-radius: 2px;
+  transform-origin: left center;
+  transition: width 0.5s ease, background-color 0.3s ease;
+  z-index: 5;
+  box-shadow: 0 0 10px rgba(197, 163, 255, 0.5);
+  animation: drawEdge 0.5s ease forwards;
+}
+
+@keyframes popInNode {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  80% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes drawEdge {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.node.tail-node {
+  background: rgba(197, 163, 255, 0.1);
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  box-shadow: 0 0 20px rgba(197, 163, 255, 0.4), inset 0 0 10px rgba(197, 163, 255, 0.3);
+}
+
+.node.tail-node:hover {
+  box-shadow: 0 0 30px rgba(197, 163, 255, 0.7), inset 0 0 15px rgba(197, 163, 255, 0.5);
+}

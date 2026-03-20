@@ -1,0 +1,82 @@
+.tree-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 1rem;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.5) translateY(-20px);
+  animation: nodeInsertAnim 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes nodeInsertAnim {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.node-value {
+  background: rgba(46, 204, 113, 0.1);
+  color: var(--accent-green);
+  border: 2px solid var(--accent-green);
+  font-family: var(--font-code);
+  font-weight: 700;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.2), inset 0 0 10px rgba(46, 204, 113, 0.1);
+  font-size: 1.25rem;
+  z-index: 10;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.node-value:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(46, 204, 113, 0.5), inset 0 0 15px rgba(46, 204, 113, 0.3);
+  background: rgba(46, 204, 113, 0.2);
+}
+
+/* Connectors */
+.node::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  background: rgba(46, 204, 113, 0.5);
+  box-shadow: 0 0 8px rgba(46, 204, 113, 0.8);
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.node.left::before {
+  right: 50%;
+  height: 25px;
+  transform: rotate(25deg);
+  transform-origin: top right;
+}
+
+.node.right::before {
+  left: 50%;
+  height: 25px;
+  transform: rotate(-25deg);
+  transform-origin: top left;
+}
+
+/* Fix first child pseudo element missing connector */
+.tree-container > .node::before {
+  display: none;
+}

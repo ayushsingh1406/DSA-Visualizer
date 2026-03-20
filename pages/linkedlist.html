@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linked List Visualizer | AlgoVerse</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/core/theme.css" />
+  <link rel="stylesheet" href="../css/visualizers/linkedlist.css" />
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='../index.html'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Dashboard
+  </button>
+
+  <header>
+    <h1>Linked List</h1>
+    <p>Visualize Singly and Doubly Linked List node connections</p>
+  </header>
+
+  <div class="controls-container">
+    <input type="number" id="nodeInput" placeholder="Enter value" aria-label="Enter node value" />
+    
+    <select id="listType" class="glass-select" aria-label="Select List Type">
+      <option value="singly">Singly Linked</option>
+      <option value="doubly">Doubly Linked</option>
+    </select>
+    
+    <button id="insertHeadBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">Insert Head</button>
+    <button id="insertTailBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">Insert Tail</button>
+    <button id="deleteHeadBtn" class="danger">Delete Head</button>
+    <button id="deleteTailBtn" class="danger">Delete Tail</button>
+  </div>
+
+  <main class="visualizer-container" style="min-height: 50vh; align-items: center; justify-content: flex-start; overflow-x: auto; overflow-y: hidden;">
+    <div id="listContainer" class="list-container" aria-label="Linked List Visualization"></div>
+  </main>
+
+  <script src="../js/visualizers/linkedlist.js"></script>
+</body>
+</html>

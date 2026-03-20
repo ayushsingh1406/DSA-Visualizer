@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pathfinding Visualizer | AlgoVerse</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/core/theme.css" />
+  <link rel="stylesheet" href="../css/visualizers/pathfinding.css" />
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='../index.html'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Dashboard
+  </button>
+
+  <header>
+    <h1>Pathfinding Visualizer</h1>
+    <p>Visualize Dijkstra & A* on a Grid. Click/Drag to draw walls.</p>
+  </header>
+
+  <div class="controls-container">
+    <button id="clearBoardBtn" class="danger">Clear Board</button>
+    <button id="clearPathBtn" class="danger" style="border-color: #ff6b6b; color: #ff6b6b;">Clear Path</button>
+    <button id="generateObstaclesBtn" style="border-color: var(--accent-purple); color: var(--accent-purple); background: rgba(197, 163, 255, 0.1);">Generate Walls</button>
+
+    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0 1rem;">
+      <label for="algoSelect" style="color: var(--text-main); font-weight: 500;">Algorithm:</label>
+      <select id="algoSelect" class="glass-select" aria-label="Select Algorithm">
+        <option value="dijkstra">Dijkstra's</option>
+        <option value="astar">A* Search</option>
+      </select>
+    </div>
+
+    <button id="visualizeBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(102, 252, 241, 0.1);">Visualize</button>
+    <button id="stopBtn" class="danger">Stop</button>
+  </div>
+
+  <main class="visualizer-container" style="min-height: 60vh; align-items: flex-start; justify-content: center; overflow: auto; padding: 1rem;">
+    <table id="gridContainer" class="grid-container" aria-label="Pathfinding Grid"></table>
+  </main>
+
+  <script src="../js/visualizers/pathfinding.js"></script>
+</body>
+</html>

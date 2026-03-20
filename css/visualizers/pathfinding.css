@@ -1,0 +1,91 @@
+/* Custom Select Dropdown */
+.glass-select {
+  background: rgba(102, 252, 241, 0.05);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+  box-shadow: 0 0 10px rgba(102, 252, 241, 0.1);
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2366fcf1%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem top 50%;
+  background-size: 0.65rem auto;
+}
+
+.glass-select:focus, .glass-select:hover {
+  background-color: rgba(102, 252, 241, 0.15);
+  box-shadow: var(--shadow-neon);
+}
+
+.glass-select option {
+  background: var(--bg-card);
+  color: var(--text-heading);
+}
+
+.grid-container {
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+.node {
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-elevated);
+  transition: all 0.2s ease-out;
+  cursor: pointer;
+}
+
+.node.wall {
+  background-color: var(--bg-dark);
+  border: 1px solid rgba(102, 252, 241, 0.3);
+  box-shadow: 0 0 5px rgba(102, 252, 241, 0.2);
+  animation: wallAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.node.start {
+  background-color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.8);
+  border-radius: 4px;
+}
+
+.node.target {
+  background-color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+  box-shadow: 0 0 15px rgba(255, 75, 75, 0.8);
+  border-radius: 4px;
+}
+
+.node.visited {
+  animation: visitedAnim 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.node.path {
+  animation: pathAnim 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes wallAnim {
+  0% { transform: scale(0.6); background: rgba(102, 252, 241, 0.5); }
+  100% { transform: scale(1); }
+}
+
+@keyframes visitedAnim {
+  0% { transform: scale(0.3); background-color: rgba(197, 163, 255, 0.8); border-radius: 50%; opacity: 0; }
+  50% { background-color: rgba(102, 252, 241, 0.6); opacity: 0.8; }
+  100% { transform: scale(1); background-color: rgba(102, 252, 241, 0.2); border-color: rgba(102, 252, 241, 0.4); border-radius: 0; opacity: 1; }
+}
+
+@keyframes pathAnim {
+  0% { transform: scale(0.6); background-color: #ffb300; border-radius: 50%; }
+  100% { transform: scale(1); background-color: var(--accent-yellow); box-shadow: 0 0 10px rgba(241, 196, 15, 0.6); border-radius: 0; margin: 1px; }
+}

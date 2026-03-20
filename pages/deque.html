@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deque Visualizer | AlgoVerse</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/core/theme.css" />
+  <link rel="stylesheet" href="../css/visualizers/deque.css" />
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='../index.html'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Dashboard
+  </button>
+
+  <header>
+    <h1>Deque Visualizer</h1>
+    <p>Visualize Insert and Delete from both Front and Rear</p>
+  </header>
+
+  <div class="controls-container">
+    <input type="text" id="dequeInput" placeholder="Enter a value" aria-label="Enter number for deque" />
+    <button id="insertFrontBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">Insert Front</button>
+    <button id="insertRearBtn" style="border-color: var(--accent-purple); color: var(--accent-purple);">Insert Rear</button>
+    <button id="deleteFrontBtn" class="danger">Delete Front</button>
+    <button id="deleteRearBtn" class="danger" style="border-color: #ff6b6b; color: #ff6b6b;">Delete Rear</button>
+  </div>
+
+  <main class="visualizer-container">
+    <div class="deque-wrapper">
+      <div class="deque-open-left">Front ↓↑</div>
+      <div class="deque-container" id="dequeContainer" tabindex="0" aria-label="Deque visualization area"></div>
+      <div class="deque-open-right">↑↓ Rear</div>
+    </div>
+  </main>
+
+  <script src="../js/visualizers/deque.js"></script>
+</body>
+</html>
